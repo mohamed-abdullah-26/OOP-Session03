@@ -1,4 +1,5 @@
-﻿using OOP_Session03.Smart_Delivery_Management_System;
+﻿
+using OOP_Session03.Smart_Delivery_Management_System;
 using System;
 
 namespace OOP_Session02.Smart_Delivery_Management_System
@@ -9,6 +10,8 @@ namespace OOP_Session02.Smart_Delivery_Management_System
         private int count;
 
         public string CenterName { get; set; }
+        public Driver Driver { get; set; }
+
 
         public DeliveryCenter(string centerName = "Default Center")
         {
@@ -111,15 +114,10 @@ namespace OOP_Session02.Smart_Delivery_Management_System
         public void PrintAllShipments()
         {
             EnsureInitialized();
-
             Console.WriteLine($"Delivery Center: {CenterName}");
+            if (Driver != null)
+                Console.WriteLine($"Driver: {Driver.FullName}");
             Console.WriteLine("==========================================");
-
-            if (count == 0)
-            {
-                Console.WriteLine("No shipments available.");
-                return;
-            }
 
             for (int i = 0; i < count; i++)
             {

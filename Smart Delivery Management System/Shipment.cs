@@ -82,6 +82,22 @@ namespace OOP_Session02.Smart_Delivery_Management_System
                 throw new ArgumentException("Delivery fee must be greater than zero.");
         }
 
+        public void UpdateWeight(decimal newWeight)
+        {
+            if (newWeight > 0)
+                Weight = newWeight;
+            else
+                throw new ArgumentException("Weight must be greater than zero.");
+        }
+
+        public void UpdateWeight(decimal newWeight, decimal extraPackingWeight)
+        {
+            if (newWeight > 0 && extraPackingWeight >= 0)
+                Weight = newWeight + extraPackingWeight;
+            else
+                throw new ArgumentException("Invalid weight or extra packing weight.");
+        }
+
         public virtual void printShipmentDetails()
         {
             Console.WriteLine($"Tracking Code: {TrackingCode}");
